@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPEL – Sponsor a Child's Safety</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0D1117;
+  --ink-90: #1A2030;
+  --ink-70: #2D3548;
+  --ink-50: #4A5568;
+  --ink-30: #8896AB;
+  --ink-15: #C4CDD8;
+  --ink-05: #EDF1F5;
+  --parchment: #FAFAF7;
+  --cream: #F5F3ED;
+  --warm: #F0EDE4;
+  --amber: #D4A853;
+  --amber-deep: #B8913A;
+  --amber-glow: #F5E6B8;
+  --amber-soft: rgba(212, 168, 83, 0.08);
+  --coral: #E07B6B;
+  --coral-soft: #FCEAE7;
+  --sage: #6B9E8A;
+  --sage-soft: #E8F3EE;
+  --sky: #5B8EC9;
+  --sky-soft: #E6EFF8;
+  --violet: #8B7EC8;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--parchment);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════ */
+/* ══ PRELOADER ══ */
+/* ═══════════════════════════════ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-ring {
+  width: 48px; height: 48px;
+  border: 2px solid rgba(212, 168, 83, 0.15);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.preloader-text {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--amber);
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════ */
+/* ══ NAVIGATION ══ */
+/* ═══════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.5s var(--ease-out-expo);
+  background: transparent;
+}
+.nav.scrolled {
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0.8rem 2.5rem;
+  box-shadow: 0 1px 0 rgba(212, 168, 83, 0.1);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+.nav-logo-img {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.05em;
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav-link {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-link:hover { color: var(--amber); }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--amber);
+  transition: width 0.3s var(--ease-out-expo);
+}
+.nav-link:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--amber);
+  color: var(--ink);
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--amber-glow); transform: translateY(-1px); }
+
+/* ═══════════════════════════════ */
+/* ══ HERO — CINEMATIC ══ */
+/* ═══════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: orb-drift 20s ease-in-out infinite;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,168,83,0.2) 0%, transparent 70%);
+  top: -200px; right: -100px;
+  animation-delay: 0s;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(91,142,201,0.12) 0%, transparent 70%);
+  bottom: -150px; left: -100px;
+  animation-delay: -7s;
+}
+.orb-3 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(107,158,138,0.1) 0%, transparent 70%);
+  top: 40%; left: 50%;
+  animation-delay: -14s;
+}
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(212,168,83,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,168,83,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 70%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 2rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: hero-in 1s var(--ease-out-expo) 0.5s forwards;
+}
+.hero-eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--amber);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 300;
+  color: white;
+  line-height: 1.08;
+  margin-bottom: 0.4rem;
+  opacity: 0;
+  animation: hero-in 1.2s var(--ease-out-expo) 0.7s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.hero-ar {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  color: rgba(212, 168, 83, 0.6);
+  direction: rtl;
+  margin-bottom: 2rem;
+  font-weight: 400;
+  opacity: 0;
+  animation: hero-in 1.2s var(--ease-out-expo) 0.9s forwards;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 580px;
+  margin: 0 auto 3rem;
+  font-weight: 300;
+  line-height: 1.7;
+  opacity: 0;
+  animation: hero-in 1.2s var(--ease-out-expo) 1.1s forwards;
+}
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-counters {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  opacity: 0;
+  animation: hero-in 1.2s var(--ease-out-expo) 1.3s forwards;
+}
+
+.hero-counter {
+  position: relative;
+}
+.hero-counter::after {
+  content: '';
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 30px;
+  background: rgba(255,255,255,0.1);
+}
+.hero-counter:last-child::after { display: none; }
+
+.counter-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: white;
+  display: block;
+  line-height: 1;
+}
+.counter-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-top: 0.3rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: hero-in 1s var(--ease-out-expo) 2s forwards;
+}
+.hero-scroll-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  font-weight: 500;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--amber), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 1; height: 40px; }
+  50% { opacity: 0.4; height: 25px; }
+}
+
+/* ═══════════════════════════════ */
+/* ══ IMPACT STRIP ══ */
+/* ═══════════════════════════════ */
+.impact-strip {
+  background: var(--ink);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.impact-marquee {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  white-space: nowrap;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.impact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.2rem 2.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+.impact-item .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+.impact-dot {
+  width: 4px; height: 4px;
+  background: rgba(212,168,83,0.3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════ */
+/* ══ MISSION SECTION ══ */
+/* ═══════════════════════════════ */
+.mission {
+  padding: 7rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.mission-left { position: relative; }
+
+.mission-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  margin-bottom: 1.5rem;
+}
+.mission h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.mission h2 em { font-style: italic; color: var(--amber-deep); font-weight: 500; }
+.mission-text {
+  font-size: 1rem;
+  color: var(--ink-50);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.mission-text-ar {
+  font-family: 'Amiri', serif;
+  direction: rtl;
+  font-size: 1.05rem;
+  color: var(--ink-50);
+  line-height: 1.9;
+}
+
+.mission-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.mission-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  border: 1px solid var(--ink-05);
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+.mission-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+  border-color: var(--amber);
+}
+.mission-card-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+.mission-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.mission-card p {
+  font-size: 0.82rem;
+  color: var(--ink-30);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* ═══════════════════════════════ */
+/* ══ REGION SECTION ══ */
+/* ═══════════════════════════════ */
+.region-header {
+  padding: 5rem 2rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink-05);
+  gap: 2rem;
+}
+.region-header-left {}
+.region-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  margin-bottom: 0.75rem;
+}
+.region-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: var(--ink);
+}
+.region-title em { font-style: italic; color: var(--amber-deep); }
+.region-title-ar {
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  color: var(--ink-30);
+  direction: rtl;
+}
+.region-meta {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+.region-pill {
+  background: var(--ink);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+}
+.region-pill span { color: var(--amber); }
+
+/* ═══════════════════════════════ */
+/* ══ CASE CARDS — EDITORIAL ══ */
+/* ═══════════════════════════════ */
+.cases-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.case-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0,0,0,0.04);
+  overflow: hidden;
+  transition: all 0.5s var(--ease-out-expo);
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.case-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.case-card:hover {
+  box-shadow: 0 25px 60px rgba(0,0,0,0.07);
+  transform: translateY(-3px);
+}
+
+/* Card top accent */
+.case-accent {
+  height: 4px;
+  background: linear-gradient(90deg, var(--amber) 0%, var(--amber-glow) 50%, var(--amber) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+.case-accent.critical {
+  background: linear-gradient(90deg, var(--coral) 0%, #F0A090 50%, var(--coral) 100%);
+  background-size: 200% 100%;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.case-top {
+  padding: 1.75rem 2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.case-id-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.case-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-30);
+  letter-spacing: 0.05em;
+}
+.case-urgency {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+}
+.urgency-critical {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+.urgency-high {
+  background: var(--amber-soft);
+  color: var(--amber-deep);
+  border: 1px solid rgba(212,168,83,0.15);
+}
+.case-sibling-count {
+  font-size: 0.78rem;
+  color: var(--ink-30);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Children profiles */
+.children-grid {
+  padding: 1.5rem 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.child-card {
+  flex: 1;
+  min-width: 200px;
+  background: var(--parchment);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.4s var(--ease-out-expo);
+  cursor: default;
+  border: 1px solid transparent;
+}
+.child-card:hover {
+  background: white;
+  border-color: var(--amber);
+  box-shadow: 0 8px 30px rgba(212,168,83,0.08);
+  transform: translateY(-2px);
+}
+
+.child-avatar-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.child-avatar-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 19px;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.child-card:hover .child-avatar-wrap::after {
+  border-color: var(--amber);
+}
+
+.avatar-f { background: linear-gradient(135deg, #FDE8E8, #F8D0D0); }
+.avatar-m { background: linear-gradient(135deg, #DCEAF8, #C8DCF4); }
+.avatar-baby { background: linear-gradient(135deg, #FDF5E0, #F8EAC0); }
+.child-avatar-emoji { font-size: 1.6rem; }
+
+.child-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.child-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+.child-meta-label {
+  color: var(--ink-30);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  min-width: 50px;
+}
+.child-meta-value {
+  color: var(--ink);
+  font-weight: 500;
+}
+.child-sub-id {
+  font-size: 0.68rem;
+  color: var(--ink-15);
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.child-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.child-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+}
+.tag-no-docs { background: #FFF5E6; color: #C08830; }
+.tag-medical { background: var(--coral-soft); color: var(--coral); }
+
+/* Vulnerability section */
+.case-vulnerability {
+  margin: 0 2rem;
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(135deg, #FDFCF8, #FAF7F0);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--amber);
+  position: relative;
+}
+.vuln-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.vuln-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--amber-deep);
+}
+.vuln-toggle {
+  font-size: 0.72rem;
+  color: var(--ink-30);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.3s;
+  padding: 0.2rem 0;
+}
+.vuln-toggle:hover { color: var(--amber-deep); }
+.vuln-toggle svg {
+  width: 14px; height: 14px;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.vuln-toggle.open svg { transform: rotate(180deg); }
+.vuln-text {
+  font-family: 'Amiri', serif;
+  font-size: 0.95rem;
+  color: var(--ink-50);
+  line-height: 1.85;
+  direction: rtl;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease-out-expo), opacity 0.4s;
+  opacity: 0;
+}
+.vuln-text.expanded {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* Needs */
+.case-needs {
+  padding: 1.25rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.need-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.4rem 0.85rem;
+  border-radius: 50px;
+  background: var(--parchment);
+  color: var(--ink-50);
+  border: 1px solid var(--ink-05);
+  transition: all 0.3s;
+}
+.need-chip:hover {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber-deep);
+}
+
+/* CTA row */
+.case-footer {
+  padding: 1.25rem 2rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sponsor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--ink);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+.sponsor-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--amber);
+  transform: translateX(-100%);
+  transition: transform 0.5s var(--ease-out-expo);
+  border-radius: 50px;
+}
+.sponsor-btn:hover::before { transform: translateX(0); }
+.sponsor-btn:hover { color: var(--ink); }
+.sponsor-btn span, .sponsor-btn svg { position: relative; z-index: 1; }
+.sponsor-btn svg { width: 16px; height: 16px; }
+
+.case-share {
+  display: flex;
+  gap: 0.5rem;
+}
+.share-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-05);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: var(--ink-30);
+}
+.share-btn:hover {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.share-btn svg { width: 14px; height: 14px; }
+
+/* ═══════════════════════════════ */
+/* ══ PROGRESS / IMPACT BAR ══ */
+/* ═══════════════════════════════ */
+.impact-section {
+  background: var(--ink);
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.impact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 500px 300px at 20% 50%, rgba(212,168,83,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 300px at 80% 50%, rgba(107,158,138,0.04) 0%, transparent 70%);
+}
+.impact-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.impact-inner h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+.impact-inner h2 em { font-style: italic; color: var(--amber); }
+.impact-sub {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.95rem;
+  font-weight: 300;
+  margin-bottom: 3rem;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.progress-item { text-align: center; }
+.progress-ring-wrap {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1rem;
+  position: relative;
+}
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.06);
+  stroke-width: 4;
+}
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1.5s var(--ease-out-expo);
+}
+.progress-ring-fill.animated { stroke-dashoffset: var(--target); }
+.progress-ring-fill.coral { stroke: var(--coral); }
+.progress-ring-fill.sage { stroke: var(--sage); }
+.progress-ring-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: white;
+}
+.progress-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════ */
+/* ══ CONTACT / CTA SECTION ══ */
+/* ═══════════════════════════════ */
+.cta-section {
+  padding: 6rem 2rem;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.cta-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.cta-section h2 em { font-style: italic; color: var(--amber-deep); }
+.cta-section p {
+  color: var(--ink-50);
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+.cta-section .cta-ar {
+  font-family: 'Amiri', serif;
+  direction: rtl;
+  font-size: 1.1rem;
+  color: var(--ink-50);
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--ink);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.4s var(--ease-out-expo);
+}
+.cta-primary:hover { background: var(--amber); color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,168,83,0.3); }
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  border: 1.5px solid var(--ink-15);
+  transition: all 0.4s var(--ease-out-expo);
+}
+.cta-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+.contact-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ink-05);
+  font-size: 0.88rem;
+  color: var(--ink-50);
+  font-weight: 500;
+  transition: all 0.3s;
+}
+.contact-card:hover { border-color: var(--amber); box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+.contact-card svg { width: 18px; height: 18px; color: var(--amber-deep); flex-shrink: 0; }
+
+/* ═══════════════════════════════ */
+/* ══ FOOTER ══ */
+/* ═══════════════════════════════ */
+footer {
+  background: var(--ink);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,83,0.2), transparent);
+}
+.footer-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.footer-brand img {
+  height: 32px;
+  filter: brightness(0) invert(1);
+  opacity: 0.5;
+}
+.footer-divider {
+  width: 1px; height: 24px;
+  background: rgba(255,255,255,0.1);
+}
+footer p {
+  color: rgba(255,255,255,0.25);
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════ */
+/* ══ RESPONSIVE ══ */
+/* ═══════════════════════════════ */
+@media (max-width: 900px) {
+  .mission { grid-template-columns: 1fr; gap: 2.5rem; }
+  .mission-right { grid-template-columns: 1fr 1fr; }
+  .region-header { flex-direction: column; align-items: flex-start; }
+  .progress-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .hero-counters { gap: 2rem; }
+  .hero-counter::after { display: none; }
+  .counter-num { font-size: 2.2rem; }
+  .children-grid { flex-direction: column; }
+  .child-card { min-width: unset; }
+  .case-top { padding: 1.25rem 1.25rem 0; }
+  .children-grid { padding: 1.25rem; }
+  .case-vulnerability { margin: 0 1.25rem; }
+  .case-needs { padding: 1rem 1.25rem; }
+  .case-footer { padding: 1rem 1.25rem 1.5rem; flex-direction: column; gap: 1rem; }
+  .mission-right { grid-template-columns: 1fr; }
+  .contact-cards { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-ring"></div>
+  <div class="preloader-text">UPEL</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <img src="/mnt/project/logo_upel1_mail.png" class="nav-logo-img" alt="UPEL" onerror="this.style.display='none'">
+    <span class="nav-logo-text">UPEL</span>
+  </a>
+  <div class="nav-links">
+    <a href="#cases-ml" class="nav-link">Cases</a>
+    <a href="#impact" class="nav-link">Impact</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="#contact" class="nav-cta">Sponsor Now</a>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-gradient-orb orb-1"></div>
+    <div class="hero-gradient-orb orb-2"></div>
+    <div class="hero-gradient-orb orb-3"></div>
+    <div class="hero-grid-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      UPEL · Child Protection Lebanon
+      <span class="hero-eyebrow-line"></span>
+    </div>
+    <h1>Sponsor a Child's <em>Safety</em></h1>
+    <div class="hero-ar">اكفل حماية طفل</div>
+    <p class="hero-desc">Each case represents a real child under UPEL's legal protection — facing neglect, violence, or abandonment. Your sponsorship provides them with hope, stability, and justice.</p>
+    <div class="hero-counters">
+      <div class="hero-counter">
+        <span class="counter-num">15</span>
+        <span class="counter-label">Children in Need</span>
+      </div>
+      <div class="hero-counter">
+        <span class="counter-num">7</span>
+        <span class="counter-label">Family Cases</span>
+      </div>
+      <div class="hero-counter">
+        <span class="counter-num">2</span>
+        <span class="counter-label">Regions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="hero-scroll-text">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div class="impact-strip">
+  <div class="impact-marquee">
+    <span class="impact-item"><span class="num">15</span> children awaiting support</span>
+    <span class="impact-dot"></span>
+    <span class="impact-item"><span class="num">7</span> family cases documented</span>
+    <span class="impact-dot"></span>
+    <span class="impact-item"><span class="num">100%</span> goes to child protection</span>
+    <span class="impact-dot"></span>
+    <span class="impact-item"><span class="num">24/7</span> legal follow-up</span>
+    <span class="impact-dot"></span>
+    <span class="impact-item"><span class="num">15</span> children awaiting support</span>
+    <span class="impact-dot"></span>
+    <span class="impact-item"><span class="num">7</span> family cases documented</span>
+    <span class="impact-dot"></span>
+    <span class="impact-item"><span class="num">100%</span> goes to child protection</span>
+    <span class="impact-dot"></span>
+    <span class="impact-item"><span class="num">24/7</span> legal follow-up</span>
+    <span class="impact-dot"></span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-left">
+    <div class="mission-tag reveal-el">Our Mission</div>
+    <h2 class="reveal-el">Every child deserves <em>protection,</em> dignity, and a <em>future</em></h2>
+    <p class="mission-text reveal-el">UPEL works alongside the Lebanese justice system to protect the most vulnerable children — those facing violence, neglect, exploitation, and abandonment. Your sponsorship directly funds legal representation, psychosocial counseling, medical care, and essential living needs.</p>
+    <p class="mission-text-ar reveal-el">يعمل الاتحاد لحماية الأحداث في لبنان مع النظام القضائي اللبناني لحماية الأطفال الأكثر ضعفًا. مساهمتكم تموّل مباشرةً التمثيل القانوني والدعم النفسي والرعاية الطبية والاحتياجات الأساسية.</p>
+  </div>
+  <div class="mission-right">
+    <div class="mission-card reveal-el">
+      <div class="mission-card-icon">⚖️</div>
+      <h4>Legal Protection</h4>
+      <p>Court representation and custody proceedings for every child</p>
+    </div>
+    <div class="mission-card reveal-el">
+      <div class="mission-card-icon">🧠</div>
+      <h4>Psychosocial Support</h4>
+      <p>Trauma recovery and counseling for children and families</p>
+    </div>
+    <div class="mission-card reveal-el">
+      <div class="mission-card-icon">📚</div>
+      <h4>Education Access</h4>
+      <p>School enrollment, supplies, and educational continuity</p>
+    </div>
+    <div class="mission-card reveal-el">
+      <div class="mission-card-icon">🏠</div>
+      <h4>Safe Shelter</h4>
+      <p>Coordinating safe housing and basic living necessities</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ══ MOUNT LEBANON / BEIRUT ML CASES ══ -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="region-header" id="cases-ml">
+  <div class="region-header-left">
+    <div class="region-tag">Region 01</div>
+    <h2 class="region-title"><em>Mount Lebanon</em> · Beirut</h2>
+    <div class="region-title-ar">منطقة جبل لبنان وبيروت</div>
+  </div>
+  <div class="region-meta">
+    <span class="region-pill"><span>4</span> families</span>
+    <span class="region-pill"><span>8</span> children</span>
+  </div>
+</div>
+
+<div class="cases-container">
+
+  <!-- CASE 196/2025 — 2 Siblings -->
+  <article class="case-card">
+    <div class="case-accent critical"></div>
+    <div class="case-top">
+      <div class="case-id-group">
+        <span class="case-number">Case 196 / 2025</span>
+        <span class="case-urgency urgency-critical">Critical</span>
+      </div>
+      <span class="case-sibling-count">👧🧒 2 siblings</span>
+    </div>
+    <div class="children-grid">
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">5 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female · أنثى</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Palestinian-Lebanese</span></div>
+          <div class="child-sub-id">#196/2025</div>
+        </div>
+        <div class="child-tags"><span class="child-tag tag-no-docs">⚠ No documents</span></div>
+      </div>
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-m"><span class="child-avatar-emoji">🧒</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">7 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Male · ذكر</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Palestinian-Lebanese</span></div>
+          <div class="child-sub-id">#196/2025/1</div>
+        </div>
+        <div class="child-tags"><span class="child-tag tag-no-docs">⚠ No documents</span></div>
+      </div>
+    </div>
+    <div class="case-vulnerability">
+      <div class="vuln-header">
+        <span class="vuln-label">Vulnerability · الهشاشة</span>
+        <button class="vuln-toggle" onclick="toggleVuln(this)">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+      </div>
+      <div class="vuln-text">الوالد موقوف والوالدة متوارية. تم وضعهما داخل عدة جمعيات ثم تسليمهما للعم الذي لا يقدر على الاهتمام بهما بسبب وضعه المعيشي الصعب ويهدد دومًا برميهما في الشارع. تعاني الطفلة من اضطرابات نفسية نتيجة تعرضها للضرب سابقًا من الوالد، ويعاني الطفل من التبول اللاإرادي نتيجة الصدمة.</div>
+    </div>
+    <div class="case-needs">
+      <span class="need-chip">🏠 Stable shelter</span>
+      <span class="need-chip">🧠 Psychosocial support</span>
+      <span class="need-chip">📋 Legal documentation</span>
+      <span class="need-chip">🍎 Basic necessities</span>
+      <span class="need-chip">⚖️ Legal follow-up</span>
+    </div>
+    <div class="case-footer">
+      <a href="#contact" class="sponsor-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg><span>Sponsor This Family</span></a>
+      <div class="case-share">
+        <button class="share-btn" title="Copy link" onclick="copyCase('196/2025')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.914-.752a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.75 8.088"/></svg></button>
+      </div>
+    </div>
+  </article>
+
+  <!-- CASE 333/2025 — Single child -->
+  <article class="case-card">
+    <div class="case-accent"></div>
+    <div class="case-top">
+      <div class="case-id-group">
+        <span class="case-number">Case 333 / 2025</span>
+        <span class="case-urgency urgency-high">High</span>
+      </div>
+      <span class="case-sibling-count">👶 1 child</span>
+    </div>
+    <div class="children-grid">
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-baby"><span class="child-avatar-emoji">👶</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">~1 year</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female · أنثى</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Egyptian · مكتومة القيد</span></div>
+        </div>
+        <div class="child-tags"><span class="child-tag tag-no-docs">⚠ Unregistered</span></div>
+      </div>
+    </div>
+    <div class="case-vulnerability">
+      <div class="vuln-header">
+        <span class="vuln-label">Vulnerability · الهشاشة</span>
+        <button class="vuln-toggle" onclick="toggleVuln(this)">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+      </div>
+      <div class="vuln-text">تم العثور على الطفلة في حاويات نفايات. تبيّن أن الوالد هو من قام برميها بسبب خلاف مع الوالدة ثم توارى عن الأنظار. تم تسليم الطفلة لوالدتها مع متابعة دورية. الوالدة تعمل في المنازل ويلزمها توعية حول أسلوب التربية ورعاية الطفلة. يجري التنسيق مع المحكمة الشرعية لتعيين وصي شرعي وإثبات النسب.</div>
+    </div>
+    <div class="case-needs">
+      <span class="need-chip">📋 Legal identity</span>
+      <span class="need-chip">👩‍👧 Parenting support</span>
+      <span class="need-chip">🍼 Infant necessities</span>
+      <span class="need-chip">⚖️ Custody proceedings</span>
+    </div>
+    <div class="case-footer">
+      <a href="#contact" class="sponsor-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg><span>Sponsor This Child</span></a>
+      <div class="case-share"><button class="share-btn" title="Copy link" onclick="copyCase('333/2025')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.914-.752a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.75 8.088"/></svg></button></div>
+    </div>
+  </article>
+
+  <!-- CASE 91/2023 — 3 Siblings -->
+  <article class="case-card">
+    <div class="case-accent critical"></div>
+    <div class="case-top">
+      <div class="case-id-group">
+        <span class="case-number">Case 91 / 2023</span>
+        <span class="case-urgency urgency-critical">Critical</span>
+      </div>
+      <span class="case-sibling-count">👧👧🧒 3 siblings</span>
+    </div>
+    <div class="children-grid">
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">8 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female · أنثى</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Palestinian</span></div>
+          <div class="child-sub-id">#91/2023/1</div>
+        </div>
+        <div class="child-tags"><span class="child-tag tag-no-docs">⚠ No documents</span></div>
+      </div>
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">10 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female · أنثى</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Palestinian</span></div>
+          <div class="child-sub-id">#91/2023/2</div>
+        </div>
+        <div class="child-tags"><span class="child-tag tag-no-docs">⚠ No documents</span></div>
+      </div>
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-m"><span class="child-avatar-emoji">🧒</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">11 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Male · ذكر</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Palestinian</span></div>
+          <div class="child-sub-id">#91/2023/3</div>
+        </div>
+        <div class="child-tags"><span class="child-tag tag-no-docs">⚠ No documents</span></div>
+      </div>
+    </div>
+    <div class="case-vulnerability">
+      <div class="vuln-header">
+        <span class="vuln-label">Vulnerability · الهشاشة</span>
+        <button class="vuln-toggle" onclick="toggleVuln(this)">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+      </div>
+      <div class="vuln-text">تعرّض الأطفال الثلاثة للإهمال من قبل الوالد، حيث كانوا يقيمون معه في الشارع تحت الجسر في ظروف معيشية قاسية. لاحقًا، تعرّضوا للتسيّب وسوء الرعاية. حاليًا الوالد موقوف، ويقيم الأطفال مع أختهم في منزل ذي وضع معيشي صعب مع غياب الرقابة الكافية. ظروفهم ما زالت سيئة وتستدعي التدخّل والدعم.</div>
+    </div>
+    <div class="case-needs">
+      <span class="need-chip">🏠 Safe housing</span>
+      <span class="need-chip">📋 Legal docs</span>
+      <span class="need-chip">📚 Education</span>
+      <span class="need-chip">🍎 Food & needs</span>
+      <span class="need-chip">👁️ Supervision</span>
+    </div>
+    <div class="case-footer">
+      <a href="#contact" class="sponsor-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg><span>Sponsor This Family</span></a>
+      <div class="case-share"><button class="share-btn" title="Copy link" onclick="copyCase('91/2023')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.914-.752a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.75 8.088"/></svg></button></div>
+    </div>
+  </article>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- ══ BEIRUT REGION ══ -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="region-header" id="cases-beirut">
+  <div class="region-header-left">
+    <div class="region-tag">Region 02</div>
+    <h2 class="region-title"><em>Beirut</em></h2>
+    <div class="region-title-ar">منطقة بيروت</div>
+  </div>
+  <div class="region-meta">
+    <span class="region-pill"><span>4</span> families</span>
+    <span class="region-pill"><span>11</span> children</span>
+  </div>
+</div>
+
+<div class="cases-container">
+
+  <!-- CASE 53/2024 -->
+  <article class="case-card">
+    <div class="case-accent"></div>
+    <div class="case-top">
+      <div class="case-id-group">
+        <span class="case-number">Case 53 / 2024</span>
+        <span class="case-urgency urgency-high">High</span>
+      </div>
+      <span class="case-sibling-count">🧒 1 child</span>
+    </div>
+    <div class="children-grid">
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-m"><span class="child-avatar-emoji">🧒</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">11 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Male · ذكر</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese · لبناني</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-vulnerability">
+      <div class="vuln-header">
+        <span class="vuln-label">Vulnerability · الهشاشة</span>
+        <button class="vuln-toggle" onclick="toggleVuln(this)">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+      </div>
+      <div class="vuln-text">القاصر يتيم الأب وخاضع لوصاية عمّه. تعرّض للإهمال والعنف من قبل العم. مكان الإقامة عبارة عن مكتب غير مخصّص للسكن. زوجة العم ترفض وجوده. يزور عمّه عطلة نهاية الأسبوع فقط، والخلافات بين والدته وعمّه تؤثر سلبًا على التواصل. ظروفه غير مستقرة وتستدعي تدخّلًا لضمان سلامته الجسدية والنفسية.</div>
+    </div>
+    <div class="case-needs">
+      <span class="need-chip">🏠 Housing</span>
+      <span class="need-chip">🧠 PSS</span>
+      <span class="need-chip">⚖️ Custody</span>
+      <span class="need-chip">📚 Education</span>
+    </div>
+    <div class="case-footer">
+      <a href="#contact" class="sponsor-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg><span>Sponsor This Child</span></a>
+      <div class="case-share"><button class="share-btn" title="Copy link" onclick="copyCase('53/2024')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.914-.752a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.75 8.088"/></svg></button></div>
+    </div>
+  </article>
+
+  <!-- CASE 4/2025 — 4 Siblings -->
+  <article class="case-card">
+    <div class="case-accent critical"></div>
+    <div class="case-top">
+      <div class="case-id-group">
+        <span class="case-number">Case 4 / 2025</span>
+        <span class="case-urgency urgency-critical">Critical</span>
+      </div>
+      <span class="case-sibling-count">👧👧👧🧒 4 siblings</span>
+    </div>
+    <div class="children-grid">
+      <div class="child-card"><div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div><div class="child-meta"><div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">11 years</span></div><div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female</span></div><div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese</span></div></div></div>
+      <div class="child-card"><div class="child-avatar-wrap avatar-m"><span class="child-avatar-emoji">🧒</span></div><div class="child-meta"><div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">10 years</span></div><div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Male</span></div><div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese</span></div></div></div>
+      <div class="child-card"><div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div><div class="child-meta"><div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">8 years</span></div><div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female</span></div><div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese</span></div></div></div>
+      <div class="child-card"><div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div><div class="child-meta"><div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">6 years</span></div><div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female</span></div><div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese</span></div></div></div>
+    </div>
+    <div class="case-vulnerability">
+      <div class="vuln-header">
+        <span class="vuln-label">Vulnerability · الهشاشة</span>
+        <button class="vuln-toggle" onclick="toggleVuln(this)">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+      </div>
+      <div class="vuln-text">الوالدان منفصلان. كان الأطفال يقيمون مع والدهم في منزل يفتقر للمعايير الصحية. تعرّضوا للإهمال والاستغلال وكانوا يُتركون في الشارع لساعات متأخرة في منطقة تنتشر فيها النزاعات المسلحة. الوالد يعمل حارس أمن ولا يستطيع دفع النفقة بسبب مسؤولية رعاية والديه. تُصنَّف حالتهم ضمن الهشاشة العالية وتستدعي تدخّلًا عاجلًا.</div>
+    </div>
+    <div class="case-needs">
+      <span class="need-chip">🏠 Safe environment</span>
+      <span class="need-chip">💰 Financial aid</span>
+      <span class="need-chip">📚 Education</span>
+      <span class="need-chip">⚖️ Alimony</span>
+      <span class="need-chip">🧠 PSS</span>
+    </div>
+    <div class="case-footer">
+      <a href="#contact" class="sponsor-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg><span>Sponsor This Family</span></a>
+      <div class="case-share"><button class="share-btn" title="Copy link" onclick="copyCase('4/2025')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.914-.752a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.75 8.088"/></svg></button></div>
+    </div>
+  </article>
+
+  <!-- CASE 57/2025 — 3 Siblings -->
+  <article class="case-card">
+    <div class="case-accent critical"></div>
+    <div class="case-top">
+      <div class="case-id-group">
+        <span class="case-number">Case 57 / 2025</span>
+        <span class="case-urgency urgency-critical">Critical</span>
+      </div>
+      <span class="case-sibling-count">👧👧🧒 3 siblings</span>
+    </div>
+    <div class="children-grid">
+      <div class="child-card"><div class="child-avatar-wrap avatar-m"><span class="child-avatar-emoji">🧒</span></div><div class="child-meta"><div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">4 years</span></div><div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Male · ذكر</span></div><div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese / Foreign</span></div></div><div class="child-tags"><span class="child-tag tag-no-docs">⚠ Unregistered</span></div></div>
+      <div class="child-card"><div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div><div class="child-meta"><div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">5 years</span></div><div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female · أنثى</span></div><div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese / Foreign</span></div></div><div class="child-tags"><span class="child-tag tag-no-docs">⚠ Unregistered</span></div></div>
+      <div class="child-card"><div class="child-avatar-wrap avatar-f"><span class="child-avatar-emoji">👧</span></div><div class="child-meta"><div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">6 years</span></div><div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Female · أنثى</span></div><div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese / Foreign</span></div></div><div class="child-tags"><span class="child-tag tag-no-docs">⚠ Unregistered</span></div></div>
+    </div>
+    <div class="case-vulnerability">
+      <div class="vuln-header">
+        <span class="vuln-label">Vulnerability · الهشاشة</span>
+        <button class="vuln-toggle" onclick="toggleVuln(this)">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+      </div>
+      <div class="vuln-text">الأطفال غير مسجلين رسميًا من زواج غير مُثبت. تعرّضوا للعنف الجسدي المتكرر من الوالدة التي تم توقيفها. الأطفال مع الجدة التي تعمل في تنظيف المنازل كمصدر دخل وحيد. الوالد أُعيد توقيفه مؤخرًا. الأطفال خارج الإطار التعليمي ويعانون من ضغوط نفسية واجتماعية شديدة.</div>
+    </div>
+    <div class="case-needs">
+      <span class="need-chip">📋 Birth registration</span>
+      <span class="need-chip">💰 Financial aid</span>
+      <span class="need-chip">📚 School enrollment</span>
+      <span class="need-chip">🧠 Trauma recovery</span>
+      <span class="need-chip">🍎 Food & clothing</span>
+      <span class="need-chip">🏥 Healthcare</span>
+    </div>
+    <div class="case-footer">
+      <a href="#contact" class="sponsor-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg><span>Sponsor This Family</span></a>
+      <div class="case-share"><button class="share-btn" title="Copy link" onclick="copyCase('57/2025')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.914-.752a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.75 8.088"/></svg></button></div>
+    </div>
+  </article>
+
+  <!-- CASE 35/2025 — 2 Siblings -->
+  <article class="case-card">
+    <div class="case-accent"></div>
+    <div class="case-top">
+      <div class="case-id-group">
+        <span class="case-number">Case 35 / 2025</span>
+        <span class="case-urgency urgency-high">High</span>
+      </div>
+      <span class="case-sibling-count">🧒🧒 2 siblings</span>
+    </div>
+    <div class="children-grid">
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-m"><span class="child-avatar-emoji">🧒</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">17 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Male · ذكر</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese</span></div>
+        </div>
+        <div class="child-tags"><span class="child-tag tag-medical">🏥 Scoliosis – needs treatment</span></div>
+      </div>
+      <div class="child-card">
+        <div class="child-avatar-wrap avatar-m"><span class="child-avatar-emoji">🧒</span></div>
+        <div class="child-meta">
+          <div class="child-meta-row"><span class="child-meta-label">Age</span><span class="child-meta-value">16 years</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Gender</span><span class="child-meta-value">Male · ذكر</span></div>
+          <div class="child-meta-row"><span class="child-meta-label">Origin</span><span class="child-meta-value">Lebanese</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-vulnerability">
+      <div class="vuln-header">
+        <span class="vuln-label">Vulnerability · الهشاشة</span>
+        <button class="vuln-toggle" onclick="toggleVuln(this)">Read story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+      </div>
+      <div class="vuln-text">كان الطفلان يعيشان مع والدهما وزوجته الأجنبية في عرمون حيث تعرضا لعنف جسدي من زوجة الأب وإهمال الأب لأوضاعهما التعليمية والصحية. يعاني الابن الأكبر من سكوليوز دون متابعة طبية. حاليًا يقيمان بأمان مع والدتهما التي تعيش مع أهلها المسنين وتواجه صعوبات مادية كبيرة مع امتناع الأب عن دفع النفقة.</div>
+    </div>
+    <div class="case-needs">
+      <span class="need-chip">🏥 Medical care</span>
+      <span class="need-chip">🧠 Psychological support</span>
+      <span class="need-chip">💰 Financial aid</span>
+      <span class="need-chip">⚖️ Alimony enforcement</span>
+    </div>
+    <div class="case-footer">
+      <a href="#contact" class="sponsor-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg><span>Sponsor This Family</span></a>
+      <div class="case-share"><button class="share-btn" title="Copy link" onclick="copyCase('35/2025')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.914-.752a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.75 8.088"/></svg></button></div>
+    </div>
+  </article>
+
+</div>
+
+<!-- ═══════ IMPACT SECTION ═══════ -->
+<section class="impact-section" id="impact">
+  <div class="impact-inner">
+    <h2>Your <em>Impact</em> in Numbers</h2>
+    <p class="impact-sub">Every sponsorship directly transforms a child's life</p>
+    <div class="progress-grid">
+      <div class="progress-item">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 110 110">
+            <circle class="progress-ring-bg" cx="55" cy="55" r="50"/>
+            <circle class="progress-ring-fill" cx="55" cy="55" r="50" style="--target: 16"/>
+          </svg>
+          <span class="progress-ring-num">15</span>
+        </div>
+        <div class="progress-label">Children need sponsorship</div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 110 110">
+            <circle class="progress-ring-bg" cx="55" cy="55" r="50"/>
+            <circle class="progress-ring-fill coral" cx="55" cy="55" r="50" style="--target: 126"/>
+          </svg>
+          <span class="progress-ring-num">60%</span>
+        </div>
+        <div class="progress-label">Marked as Critical urgency</div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 110 110">
+            <circle class="progress-ring-bg" cx="55" cy="55" r="50"/>
+            <circle class="progress-ring-fill sage" cx="55" cy="55" r="50" style="--target: 80"/>
+          </svg>
+          <span class="progress-ring-num">75%</span>
+        </div>
+        <div class="progress-label">Lack legal documentation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA / CONTACT ═══════ -->
+<section class="cta-section" id="contact">
+  <h2>Ready to make a <em>difference?</em></h2>
+  <p>Contact UPEL to sponsor a child or family. Every contribution — whether financial support, legal aid, or in-kind donations — directly protects a vulnerable child in Lebanon.</p>
+  <p class="cta-ar">تواصلوا مع الاتحاد لكفالة طفل أو عائلة. كل مساهمة تحمي مباشرةً طفلًا ضعيفًا في لبنان.</p>
+  <div class="cta-buttons">
+    <a href="tel:+96171447523" class="cta-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      Call: 71/447523
+    </a>
+    <a href="mailto:info@upel.org.lb" class="cta-secondary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      Email Us
+    </a>
+  </div>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+      Beirut, Lebanon
+    </div>
+    <div class="contact-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      National Hotline: 71/447523
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <img src="/mnt/project/logo_upel1_mail.png" alt="UPEL" onerror="this.alt='UPEL'">
+    <div class="footer-divider"></div>
+    <img src="/mnt/project/unitednationscerfcentralemergencyresponsefundvectorlogo.png" alt="CERF" onerror="this.style.display='none'">
+  </div>
+  <p>© 2025 UPEL – L'Union pour la protection de l'enfance au Liban</p>
+</footer>
+
+<script>
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 600);
+});
+
+// Navbar scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// Scroll reveal for case cards
+const cards = document.querySelectorAll('.case-card, .reveal-el');
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+cards.forEach(c => {
+  if (!c.classList.contains('case-card')) {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(25px)';
+    c.style.transition = 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+  }
+  cardObserver.observe(c);
+});
+// For reveal-el
+const styleObserver = new MutationObserver(() => {});
+document.querySelectorAll('.reveal-el').forEach(el => {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  obs.observe(el);
+});
+
+// Progress rings animation
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.progress-ring-fill').forEach(ring => {
+        ring.classList.add('animated');
+      });
+      ringObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.progress-grid').forEach(g => ringObserver.observe(g));
+
+// Vulnerability toggle
+function toggleVuln(btn) {
+  const text = btn.closest('.case-vulnerability').querySelector('.vuln-text');
+  text.classList.toggle('expanded');
+  btn.classList.toggle('open');
+  btn.childNodes[0].textContent = text.classList.contains('expanded') ? 'Close ' : 'Read story ';
+}
+
+// Copy case link
+function copyCase(id) {
+  const url = window.location.href.split('#')[0] + '#case-' + id.replace(/\//g, '-');
+  navigator.clipboard?.writeText(url).then(() => {
+    const btn = event.currentTarget;
+    btn.style.background = 'var(--sage)';
+    btn.style.color = 'white';
+    btn.style.borderColor = 'var(--sage)';
+    setTimeout(() => { btn.style.background = ''; btn.style.color = ''; btn.style.borderColor = ''; }, 1500);
+  });
+}
+</script>
+</body>
+</html>
